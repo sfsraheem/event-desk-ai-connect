@@ -112,9 +112,10 @@ describe('booking cookie', () => {
     expect(bookingCookieHeader([], true)).toMatch(/Secure/);
   });
 
-  it('refuses to run in production without a secret', () => {
+  it('refuses to read or write in production without a secret', () => {
     vi.stubEnv('NODE_ENV', 'production');
     vi.stubEnv('BOOKING_COOKIE_SECRET', '');
     expect(() => encodeBookings([])).toThrow(/BOOKING_COOKIE_SECRET/);
+    expect(() => decodeBookings(undefined)).toThrow(/BOOKING_COOKIE_SECRET/);
   });
 });

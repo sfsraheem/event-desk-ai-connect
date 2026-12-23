@@ -1,5 +1,7 @@
 # Event desk
 
+**Live demo: https://event-desk-ai-connect.vercel.app**
+
 A conference page with an AI chat that reads the schedule and books seats, but only after the visitor
 approves each booking. It is built with [AI Connect](https://github.com/tensorpass/aiconnect), so the chat
 runs on the visitor's own AI account, or on the free answers that come with a site key.
@@ -23,7 +25,8 @@ npm run dev
 ```
 
 The page works without a site key, with the chat turned off. For the chat, set
-`NEXT_PUBLIC_TENSORPASS_SITE_KEY`. In production, `BOOKING_COOKIE_SECRET` is required too.
+`NEXT_PUBLIC_TENSORPASS_SITE_KEY`. In production, `BOOKING_COOKIE_SECRET` is required too:
+without it every page fails, and the server log names the missing variable.
 
 ```bash
 npm test

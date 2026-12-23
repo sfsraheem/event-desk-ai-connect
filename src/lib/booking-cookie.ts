@@ -32,6 +32,10 @@ export function encodeBookings(bookedIds: readonly string[]): string {
 
 /** Returns no bookings when the cookie is missing, malformed or wrongly signed. */
 export function decodeBookings(cookie: string | undefined): string[] {
+  // Checked even with no cookie, so a deployment without the secret fails on its
+  // first page load and not only when someone books.
+  secret();
+
   const [payload, signature, ...rest] = (cookie ?? '').split('.');
   if (!payload || !signature || rest.length > 0) return [];
 

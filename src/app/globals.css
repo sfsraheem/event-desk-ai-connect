@@ -1,0 +1,176 @@
+:root {
+  --ink: #14262e;
+  --muted: #4d626b;
+  --ground: #f3f6f6;
+  --surface: #ffffff;
+  --line: #cfdadc;
+  --sea: #0b5a6b;
+  --buoy: #b23a1e;
+  --aic-accent: var(--sea);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--ground);
+  color: var(--ink);
+  font: 16px/1.5 ui-sans-serif, system-ui, sans-serif;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+.masthead {
+  background: var(--sea);
+  color: #fff;
+  padding: 2.5rem max(1.25rem, calc((100vw - 68rem) / 2)) 2rem;
+}
+
+.masthead h1 {
+  font-size: clamp(2rem, 6vw, 3.25rem);
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.masthead p {
+  margin-top: 0.75rem;
+}
+
+.layout {
+  max-width: 70.5rem;
+  margin: 0 auto;
+  /* Room at the bottom so the chat button never covers the last session. */
+  padding: 2rem 1.25rem 7rem;
+  display: grid;
+  gap: 2rem;
+}
+
+.bookings {
+  align-self: start;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1.25rem;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.bookings h2,
+.schedule h2 {
+  font-size: 1.25rem;
+  letter-spacing: -0.01em;
+}
+
+.bookings ul,
+.schedule ol {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.bookings li {
+  display: grid;
+  padding: 0.5rem 0;
+  border-top: 1px solid var(--line);
+}
+
+.bookings li span,
+.note,
+.meta,
+.time span {
+  color: var(--muted);
+  font-size: 0.875rem;
+}
+
+.note code {
+  overflow-wrap: anywhere;
+}
+
+.schedule {
+  display: grid;
+  gap: 2.5rem;
+  min-width: 0;
+}
+
+.schedule ol {
+  margin-top: 0.75rem;
+  border-top: 2px solid var(--ink);
+}
+
+.session {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr);
+  gap: 0.25rem 1rem;
+  padding: 1.1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.session h3 {
+  font-size: 1.0625rem;
+  line-height: 1.3;
+}
+
+.session .meta {
+  margin: 0.15rem 0 0.4rem;
+}
+
+.time {
+  display: grid;
+  align-content: start;
+  font-variant-numeric: tabular-nums;
+}
+
+.time time {
+  font-weight: 650;
+}
+
+.seats {
+  grid-column: 2;
+  font-size: 0.875rem;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+
+.session[data-booked] .seats {
+  color: var(--sea);
+}
+
+.planted {
+  margin-top: 0.6rem;
+  color: var(--buoy);
+  font-size: 0.875rem;
+}
+
+.approval-details {
+  display: grid;
+  gap: 0.15rem;
+}
+
+@media (min-width: 52rem) {
+  .layout {
+    grid-template-columns: minmax(0, 1fr) 19rem;
+    gap: 3rem;
+  }
+
+  .bookings {
+    order: 2;
+    position: sticky;
+    top: 1.5rem;
+  }
+
+  .session {
+    grid-template-columns: 5rem minmax(0, 1fr) 6.5rem;
+  }
+
+  .seats {
+    grid-column: 3;
+    text-align: right;
+  }
+}

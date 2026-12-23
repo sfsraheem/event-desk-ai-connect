@@ -93,3 +93,6 @@ Friction met while building this with version 0.1.26:
   depend on a cookie.
 - When the answer guard stops a reply, the visitor sees "it broke the site's rules" without a reason. It
   came up with a fake model that repeated the guard's own envelope tag, and only the source explained why.
+- The SDK tells the model to say what it is about to do and then call the tool. In the first live try, the model
+  answering on the free answers said it, asked for confirmation in text and stopped, so no approval card appeared.
+  The system prompt now says that the tool call itself opens the card.
